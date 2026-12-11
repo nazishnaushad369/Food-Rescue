@@ -1,0 +1,5 @@
+D106|royal orchid hotel green grocer|9685743456|42 MG road banglore centeral|uantity":0.00,"expiry":14,"status":"ALLOCATED"}]|
+D105|kju|9632587412|reva circle|nazz|naz12345
+D101|City Harvest Kitchen|+919876543210|A-12 Sector 5, Metro City|donor_D101|donor123
+D102|Grand Palace Hotel|+918765432109|Mall Road, Plaza Complex|donor_D102|donor123
+D103|Green Meadows Farm|+919876543220|Sector 4|meadows|password123

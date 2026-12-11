@@ -1,0 +1,9 @@
+F101|D101|Steamed Basmati Rice & Curry|Cooked|25.00|2026-10-15-18-0|AVAILABLE
+F103|D101|Fresh Crisp Gala Apples|Perishable|35.00|2026-10-22-10-0|AVAILABLE
+F104|D106|Fortified Whole Wheat Flour|Packaged|40.00|2026-11-20-12-0|AVAILABLE
+F105|D103|Farm Fresh Organic Milk|Perishable|15.00|2026-10-16-8-0|AVAILABLE
+F106|D102|Artisan Sourdough Loaves|Bakery|12.00|2026-10-17-19-0|AVAILABLE
+F107|D101|Vegetable Biryani Trays|Cooked|30.00|2026-10-15-21-0|AVAILABLE
+F108|D103|Green Cabbage & Carrot Crates|Perishable|18.00|2026-10-19-11-0|AVAILABLE
+F109|D106|Protein Enriched Biscuits|Packaged|22.00|2026-12-5-15-0|AVAILABLE
+F110|D102|Ripe Cavendish Bananas|Perishable|10.00|2026-10-16-16-0|AVAILABLE

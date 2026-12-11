@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#022c22" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle Base with Rich Emerald-Teal Gradient -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Glass Highlight Top Edge -->
+  <rect x="7" y="7" width="114" height="57" rx="27" fill="url(#glowGrad)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+
+  <!-- Logo Icon Elements -->
+  <g filter="url(#dropShadow)">
+    <!-- Food Bowl Body -->
+    <path d="M28 68 C28 93, 100 93, 100 68 C100 65, 28 65, 28 68 Z" fill="#ffffff"/>
+    
+    <!-- Bowl Rim Highlight Bar -->
+    <rect x="23" y="62" width="82" height="7.5" rx="3.75" fill="#ffffff"/>
+    
+    <!-- Heart / Rescue Dot Inset in Bowl -->
+    <circle cx="64" cy="78" r="4.5" fill="#10b981"/>
+    
+    <!-- Fresh Sprouting Rescue Leaf (Right / Main) -->
+    <path d="M64 61 C64 43, 89 33, 93 28 C93 47, 79 61, 64 61 Z" fill="url(#leafGrad)"/>
+    
+    <!-- Sprouting Secondary Leaf (Left) -->
+    <path d="M64 61 C64 46, 43 37, 39 33 C39 49, 51 61, 64 61 Z" fill="#ffffff" fill-opacity="0.94"/>
+    
+    <!-- Central Life Stem -->
+    <path d="M64 62 L64 38" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Small Spark of Hope / Star -->
+    <circle cx="64" cy="27" r="3.2" fill="#fef08a"/>
+  </g>
+</svg>

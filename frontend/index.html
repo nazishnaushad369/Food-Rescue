@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRescue - Food Rescue & Redistribution Network</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= 1. SMARTRESCUE REDISTRIBUTION PLATFORM HOMEPAGE ================= -->
+    <div id="landing-screen" class="landing-overlay">
+        <!-- Background Ambient Glows -->
+        <div class="ambient-glow glow-top-left"></div>
+        <div class="ambient-glow glow-bottom-right"></div>
+
+        <!-- Sticky Landing Top Navbar -->
+        <header class="landing-navbar">
+            <div class="landing-brand" onclick="scrollToLandingSection('landing-hero')">
+                <img src="logo.svg" alt="SmartRescue Logo" class="landing-brand-logo"
+                    onerror="this.onerror=null; this.src='logo.png';">
+                <div class="landing-brand-text">
+                    <h2>SmartRescue</h2>
+                    <span>Food Redistribution Platform</span>
+                </div>
+            </div>
+
+            <nav class="landing-nav-links">
+                <a href="#landing-hero" class="nav-link"
+                    onclick="scrollToLandingSection('landing-hero'); return false;">Home</a>
+                <a href="#landing-how-it-works" class="nav-link"
+                    onclick="scrollToLandingSection('landing-how-it-works'); return false;">How It Works</a>
+                <a href="#landing-modules" class="nav-link"
+                    onclick="scrollToLandingSection('landing-modules'); return false;">Modules</a>
+            </nav>
+
+            <div class="landing-nav-actions">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openAuthModal('login')">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('register')">
+                    <i class="fa-solid fa-user-plus"></i> Register
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Landing Scrollable Body -->
+        <div class="landing-content-flow">
+
+            <!-- Section 1: Hero Section -->
+            <section id="landing-hero" class="landing-hero-container">
+                <!-- Hero Text & Highlights -->
+                <div class="landing-hero-text">
+                    <div class="hero-project-badge">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>Surplus Food Rescue & Real-Time Redistribution Network</span>
+                    </div>
+
+                    <div class="hero-brand-subtitle">SmartRescue Ã¢â‚¬â€ Food Redistribution Platform</div>
+
+                    <h1 class="hero-headline">
+                        Connecting Surplus Food With <span class="gradient-text">Communities In Need.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        SmartRescue helps restaurants, hotels, supermarkets and other food donors connect surplus food
+                        with nearby NGOs and shelters, making food redistribution easier and reducing food waste.
+                    </p>
+
+                    <!-- Clean Value Cards -->
+                    <div class="hero-pillars-grid">
+                        <div class="hero-pillar-card">
+                            <div class="pillar-icon"><i class="fa-solid fa-box-open"></i></div>
+                            <div class="pillar-text">
+                                <strong>Post Surplus Food</strong>
+                                <span>Log edible meals with quantity, category & safe expiry hours</span>
+                            </div>
+                        </div>
+                        <div class="hero-pillar-card">
+                            <div class="pillar-icon"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+                            <div class="pillar-text">
+                                <strong>Smart Requirement Matching</strong>
+                                <span>Pair available donations with pending shelter requirements</span>
+                            </div>
+                        </div>
+                        <div class="hero-pillar-card">
+                            <div class="pillar-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div class="pillar-text">
+                                <strong>Nearby Pickup & Handover</strong>
+                                <span>Coordinate pickup points with addresses, contact & directions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-cta-group">
+                        <button type="button" class="btn btn-primary btn-lg" onclick="openAuthModal('login')">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login to Portal
+                        </button>
+                        <button type="button" class="btn btn-outline-teal btn-lg" onclick="openAuthModal('register')">
+                            <i class="fa-solid fa-user-plus"></i> Register Partner
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Live Project Statistics -->
+            <section id="landing-stats" class="landing-section-stats">
+                <div class="landing-section-header center">
+                    <span class="section-tag"><i class="fa-solid fa-chart-simple"></i> Live Database Metrics</span>
+                    <h2>Project Statistics</h2>
+                    <p>Real values calculated directly from the active SmartRescue database records</p>
+                </div>
+
+                <div class="landing-stats-grid">
+                    <div class="landing-stat-card">
+                        <div class="stat-icon-wrap emerald"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <div class="stat-card-body">
+                            <span class="stat-label">Available Donations</span>
+                            <div class="stat-number" id="landing-stat-donations">0 kg</div>
+                            <span class="stat-sub">Active surplus food ready for pickup</span>
+                        </div>
+                    </div>
+
+                    <div class="landing-stat-card">
+                        <div class="stat-icon-wrap amber"><i class="fa-solid fa-clipboard-list"></i></div>
+                        <div class="stat-card-body">
+                            <span class="stat-label">Active Food Requests</span>
+                            <div class="stat-number" id="landing-stat-requests">0</div>
+                            <span class="stat-sub">Pending shelter food requirements</span>
+                        </div>
+                    </div>
+
+                    <div class="landing-stat-card">
+                        <div class="stat-icon-wrap cyan"><i class="fa-solid fa-store"></i></div>
+                        <div class="stat-card-body">
+                            <span class="stat-label">Registered Donors</span>
+                            <div class="stat-number" id="landing-stat-donors">0</div>
+                            <span class="stat-sub">Restaurants, hotels & supermarkets</span>
+                        </div>
+                    </div>
+
+                    <div class="landing-stat-card">
+                        <div class="stat-icon-wrap purple"><i class="fa-solid fa-house-chimney-user"></i></div>
+                        <div class="stat-card-body">
+                            <span class="stat-label">Partner NGOs</span>
+                            <div class="stat-number" id="landing-stat-ngos">0</div>
+                            <span class="stat-sub">Verified shelters & community kitchens</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: How SmartRescue Works (5-Step Purpose Flow) -->
+            <section id="landing-how-it-works" class="landing-section">
+                <div class="landing-section-header center">
+                    <span class="section-tag"><i class="fa-solid fa-diagram-project"></i> Project Workflow</span>
+                    <h2>How SmartRescue Works</h2>
+                    <p>A simple, transparent 5-step redistribution flow connecting food surplus with communities in need
+                    </p>
+                </div>
+
+                <div class="flow-pipeline-container">
+                    <!-- Step 1 -->
+                    <div class="flow-step-card">
+                        <div class="step-badge">STEP 01</div>
+                        <div class="step-icon-box"><i class="fa-solid fa-store"></i></div>
+                        <div class="step-title">FOOD DONOR</div>
+                        <p class="step-desc">Restaurants, hotels, catered events, and supermarkets identify unconsumed
+                            edible surplus food.</p>
+                    </div>
+
+                    <div class="flow-arrow-divider"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 2 -->
+                    <div class="flow-step-card">
+                        <div class="step-badge">STEP 02</div>
+                        <div class="step-icon-box"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="step-title">POST SURPLUS FOOD</div>
+                        <p class="step-desc">Donor logs food category (Cooked, Fresh Produce, Dry Goods), quantity in
+                            kg, pickup location, and safe consumption hours.</p>
+                    </div>
+
+                    <div class="flow-arrow-divider"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 3 -->
+                    <div class="flow-step-card">
+                        <div class="step-badge">STEP 03</div>
+                        <div class="step-icon-box"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+                        <div class="step-title">MATCH WITH NGO / SHELTER</div>
+                        <p class="step-desc">The system matches available food with pending shelter requests based on
+                            category, quantity, and urgency.</p>
+                    </div>
+
+                    <div class="flow-arrow-divider"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 4 -->
+                    <div class="flow-step-card">
+                        <div class="step-badge">STEP 04</div>
+                        <div class="step-icon-box"><i class="fa-solid fa-boxes-packing"></i></div>
+                        <div class="step-title">PICKUP ASSIGNMENT</div>
+                        <p class="step-desc">Pickup details, donor address, and coordinator contact info are coordinated
+                            for food collection.</p>
+                    </div>
+
+                    <div class="flow-arrow-divider"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 5 -->
+                    <div class="flow-step-card">
+                        <div class="step-badge">STEP 05</div>
+                        <div class="step-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="step-title">FOOD DELIVERED</div>
+                        <p class="step-desc">The NGO collects the food, serves fresh meals to beneficiaries, and records
+                            completion in the ledger.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Platform Modules -->
+            <section id="landing-modules" class="landing-section">
+                <div class="landing-section-header center">
+                    <span class="section-tag"><i class="fa-solid fa-cubes"></i> System Architecture</span>
+                    <h2>Platform Modules</h2>
+                    <p>Core functional modules powering surplus food rescue, intelligent matching, and community
+                        distribution</p>
+                </div>
+
+                <div class="platform-modules-grid">
+                    <!-- Module 1: Food Donor -->
+                    <div class="module-card">
+                        <div class="module-card-header">
+                            <div class="module-icon-box emerald"><i class="fa-solid fa-store"></i></div>
+                            <div class="module-header-text">
+                                <h3>Food Donor</h3>
+                                <span class="module-role-tag">Donor Portal</span>
+                            </div>
+                        </div>
+                        <p class="module-desc">Post available surplus food, manage food listings, specify safe
+                            consumption windows, and track donation history.</p>
+                        <div class="module-actions">
+                            <button type="button" class="btn btn-sm btn-secondary"
+                                onclick="openSectionFromLanding('donors', 'donor')">
+                                <i class="fa-solid fa-arrow-right"></i> Open Donor Module
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Module 2: NGO / Shelter -->
+                    <div class="module-card">
+                        <div class="module-card-header">
+                            <div class="module-icon-box cyan"><i class="fa-solid fa-house-chimney-user"></i></div>
+                            <div class="module-header-text">
+                                <h3>NGO / Shelter</h3>
+                                <span class="module-role-tag">Shelter Portal</span>
+                            </div>
+                        </div>
+                        <p class="module-desc">Submit food requirements, specify required quantity and categories, and
+                            accept available surplus donations.</p>
+                        <div class="module-actions">
+                            <button type="button" class="btn btn-sm btn-secondary"
+                                onclick="openSectionFromLanding('ngos', 'ngo')">
+                                <i class="fa-solid fa-arrow-right"></i> Open NGO Module
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Module 3: Admin -->
+                    <div class="module-card">
+                        <div class="module-card-header">
+                            <div class="module-icon-box purple"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="module-header-text">
+                                <h3>Admin</h3>
+                                <span class="module-role-tag">Operations Management</span>
+                            </div>
+                        </div>
+                        <p class="module-desc">Manage users, verify partner registrations, monitor active donations,
+                            process requests, and supervise platform activity.</p>
+                        <div class="module-actions">
+                            <button type="button" class="btn btn-sm btn-secondary"
+                                onclick="openSectionFromLanding('home', 'admin')">
+                                <i class="fa-solid fa-arrow-right"></i> Open Admin Module
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Module 4: Pickup Management -->
+                    <div class="module-card">
+                        <div class="module-card-header">
+                            <div class="module-icon-box blue"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div class="module-header-text">
+                                <h3>Pickup Management</h3>
+                                <span class="module-role-tag">Logistics Tracking</span>
+                            </div>
+                        </div>
+                        <p class="module-desc">Track pickup details, donor addresses, travel distance in km, and
+                            donation fulfillment status.</p>
+                        <div class="module-actions">
+                            <button type="button" class="btn btn-sm btn-secondary"
+                                onclick="openSectionFromLanding('locations')">
+                                <i class="fa-solid fa-arrow-right"></i> View Pickup Locations
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Module 5: Emergency Food Request -->
+                    <div class="module-card emergency-module-card">
+                        <div class="module-card-header">
+                            <div class="module-icon-box red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="module-header-text">
+                                <h3>Emergency Food Request</h3>
+                                <span class="module-role-tag emergency-tag">Urgent Action</span>
+                            </div>
+                        </div>
+                        <p class="module-desc">Allow urgent food requirements to be submitted when shelters face acute
+                            shortages, notifying available donors.</p>
+                        <div class="module-actions">
+                            <button type="button" class="btn btn-sm btn-danger"
+                                onclick="openModal('modal-emergency-sos')">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Submit Emergency SOS
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Module 6: Reports -->
+                    <div class="module-card">
+                        <div class="module-card-header">
+                            <div class="module-icon-box amber"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div class="module-header-text">
+                                <h3>Reports</h3>
+                                <span class="module-role-tag">Audit & History</span>
+                            </div>
+                        </div>
+                        <p class="module-desc">View donation and redistribution information, historical transactions,
+                            dispatch vouchers, and export audit data.</p>
+                        <div class="module-actions">
+                            <button type="button" class="btn btn-sm btn-secondary"
+                                onclick="openSectionFromLanding('reports')">
+                                <i class="fa-solid fa-arrow-right"></i> View Reports & Ledger
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Module 7: Logistics Optimization Solvers -->
+                    <div class="module-card">
+                        <div class="module-card-header">
+                            <div class="module-icon-box emerald"><i class="fa-solid fa-brain"></i></div>
+                            <div class="module-header-text">
+                                <h3>Logistics Optimization</h3>
+                                <span class="module-role-tag">DSA Solvers</span>
+                            </div>
+                        </div>
+                        <p class="module-desc">Greedy food allocation optimization, 0/1 Knapsack Dynamic Programming,
+                            and Backtracking exact target solvers with branch pruning.</p>
+                        <div class="module-actions">
+                            <button type="button" class="btn btn-sm btn-primary"
+                                onclick="openSectionFromLanding('algorithms')">
+                                <i class="fa-solid fa-arrow-right"></i> Open Optimization Suite
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Nearby Food & Pickup Locations -->
+            <section id="landing-locations" class="landing-section">
+                <div class="landing-section-header">
+                    <div class="header-left">
+                        <span class="section-tag"><i class="fa-solid fa-location-dot"></i> Location Directory</span>
+                        <h2>Nearby Food & Pickup Locations</h2>
+                        <p>Find available food donations and pickup locations based on location.</p>
+                    </div>
+                    <div class="header-right">
+                        <button type="button" class="btn btn-sm btn-primary"
+                            onclick="openSectionFromLanding('locations')">
+                            <i class="fa-solid fa-map-location-dot"></i> Open Full Locations Directory
+                        </button>
+                    </div>
+                </div>
+
+                <div class="landing-pickup-grid" id="landing-pickup-cards-container">
+                    <!-- Populated dynamically with real registered donor pickup locations -->
+                </div>
+            </section>
+
+            <!-- Section 6: Emergency Food Request Spotlight -->
+            <section id="landing-emergency" class="landing-section">
+                <div class="landing-emergency-banner-card">
+                    <div class="emergency-banner-icon-side">
+                        <div class="emergency-large-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                    <div class="emergency-banner-text-side">
+                        <div class="emergency-tag-pill">URGENT REQUIREMENT NOTIFICATION</div>
+                        <h3>Emergency Food Request</h3>
+                        <p class="emergency-tagline">Submit an urgent food requirement and notify available donors/NGOs.
+                        </p>
+                        <p class="emergency-subtext">
+                            When a shelter faces an acute food shortage or urgent meal requirement, this feature
+                            prioritizes the request for rapid surplus matching and collection handover.
+                        </p>
+                    </div>
+                    <div class="emergency-banner-action-side">
+                        <button type="button" class="btn btn-emergency btn-lg"
+                            onclick="openModal('modal-emergency-sos')">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Post Emergency Food Request
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: About SmartRescue (Platform & Architecture) -->
+            <section id="landing-about" class="landing-section">
+                <div class="landing-section-header center">
+                    <span class="section-tag"><i class="fa-solid fa-shield-halved"></i> Platform Architecture</span>
+                    <h2>About SmartRescue</h2>
+                    <p>High-efficiency logistics engine, algorithms & community food redistribution infrastructure</p>
+                </div>
+
+                <div class="about-architecture-grid">
+                    <div class="architecture-card">
+                        <div class="architecture-icon emerald"><i class="fa-solid fa-bullseye"></i></div>
+                        <h4>Social Objective</h4>
+                        <p>Bridge the gap between food waste at commercial establishments and food scarcity at local
+                            community shelters through structured software logistics.</p>
+                    </div>
+                    <div class="architecture-card">
+                        <div class="architecture-icon cyan"><i class="fa-solid fa-server"></i></div>
+                        <h4>Modular C Backend</h4>
+                        <p>Written in structured C (C99 standard) with an embedded HTTP Winsock Socket Server (Port
+                            8080) for lightweight REST API handling and flat-file persistence.</p>
+                    </div>
+                    <div class="architecture-card">
+                        <div class="architecture-icon amber"><i class="fa-solid fa-network-wired"></i></div>
+                        <h4>Data Structures & Algorithms</h4>
+                        <p>Demonstrates genuine C implementations: Min-Heap for expiry prioritization, FIFO Queue for
+                            request ordering, LIFO Stack for ledger, Linked Lists, Binary Search & Merge Sort.</p>
+                    </div>
+                    <div class="architecture-card">
+                        <div class="architecture-icon purple"><i class="fa-solid fa-display"></i></div>
+                        <h4>Responsive Web Client</h4>
+                        <p>Modern dark/teal responsive interface built with HTML5, Vanilla CSS, and JavaScript with
+                            complete interactive flows and live sandbox demonstration.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8: Platform Footer -->
+            <footer class="landing-footer">
+                <div class="footer-top-row">
+                    <div class="footer-brand">
+                        <div class="landing-brand">
+                            <img src="logo.svg" alt="SmartRescue Logo" class="landing-brand-logo"
+                                onerror="this.onerror=null; this.src='logo.png';">
+                            <div class="landing-brand-text">
+                                <h2>SmartRescue</h2>
+                                <span>Food Redistribution Platform</span>
+                            </div>
+                        </div>
+                        <p class="footer-desc">
+                            An intelligent food redistribution platform designed to connect food donors with recipient
+                            NGOs and shelters to reduce food waste and support communities in need.
+                        </p>
+                    </div>
+
+                    <div class="footer-links-group">
+                        <h4>Navigation</h4>
+                        <a href="#landing-hero" onclick="scrollToLandingSection('landing-hero'); return false;">Home</a>
+                        <a href="#landing-how-it-works"
+                            onclick="scrollToLandingSection('landing-how-it-works'); return false;">How It Works</a>
+                        <a href="#landing-modules"
+                            onclick="scrollToLandingSection('landing-modules'); return false;">Platform Modules</a>
+                        <a href="#landing-locations"
+                            onclick="scrollToLandingSection('landing-locations'); return false;">Pickup Locations</a>
+                        <a href="#landing-about" onclick="scrollToLandingSection('landing-about'); return false;">About
+                            Project</a>
+                    </div>
+
+                    <div class="footer-links-group">
+                        <h4>Partner Access</h4>
+                        <a href="javascript:void(0)" onclick="openAuthRoleModal('donor')">Food Donor Sign In</a>
+                        <a href="javascript:void(0)" onclick="openAuthRoleModal('ngo')">NGO Shelter Sign In</a>
+                        <a href="javascript:void(0)" onclick="openAuthRoleModal('admin')">Admin Operations</a>
+                        <a href="javascript:void(0)" onclick="openAuthModal('register')">Partner Registration</a>
+                    </div>
+
+                    <div class="footer-action-box">
+                        <h4>Quick Access</h4>
+                        <p>Sign in to access the platform:</p>
+                        <button type="button" class="btn btn-primary btn-sm btn-block" onclick="openAuthModal('login')">
+                            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal
+                        </button>
+                        <button type="button" class="btn btn-emergency btn-sm btn-block" style="margin-top: 8px;"
+                            onclick="openModal('modal-emergency-sos')">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Emergency Request
+                        </button>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-row">
+                    <p>SmartRescue Ã¢â‚¬â€ Food Redistribution & Community Rescue Platform</p>
+                    <div class="footer-status-pill">
+                        <span class="status-dot online"></span>
+                        <span>System Active & Operational</span>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+
+    <!-- ================= 2. MODALS ================= -->
+
+    <!-- Partner Sign In & Register Modal -->
+    <div id="modal-auth" class="modal-overlay hidden">
+        <div class="modal-card pro-auth-card">
+
+            <!-- Header -->
+            <div class="pro-auth-header">
+                <div class="pro-auth-brand">
+                    <div class="pro-auth-logo-wrap">
+                        <img src="logo.svg" alt="SmartRescue" onerror="this.onerror=null;this.src='logo.png';">
+                    </div>
+                    <div class="pro-auth-brand-text">
+                        <span class="pro-auth-brand-name">SmartRescue</span>
+                        <span class="pro-auth-brand-sub">Food Redistribution Portal</span>
+                    </div>
+                </div>
+                <button type="button" class="pro-auth-close" onclick="closeModal('modal-auth')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="pro-auth-tabs">
+                <button type="button" class="pro-auth-tab active" id="tab-btn-login" onclick="toggleAuthTab('login')">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+                </button>
+                <button type="button" class="pro-auth-tab" id="tab-btn-register" onclick="toggleAuthTab('register')">
+                    <i class="fa-solid fa-user-plus"></i> Register
+                </button>
+            </div>
+
+            <!-- â”€â”€ LOGIN FORM â”€â”€ -->
+            <form id="portal-login-form" class="portal-form active pro-auth-form" onsubmit="handlePortalLogin(event)">
+
+                <p class="pro-auth-form-label">Select your role</p>
+                <div class="pro-role-grid">
+                    <button type="button" class="pro-role-btn active" id="pill-login-admin"
+                        onclick="selectLoginRole('admin')">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Admin</span>
+                    </button>
+                    <button type="button" class="pro-role-btn" id="pill-login-donor" onclick="selectLoginRole('donor')">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Donor</span>
+                    </button>
+                    <button type="button" class="pro-role-btn" id="pill-login-ngo" onclick="selectLoginRole('ngo')">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                        <span>NGO</span>
+                    </button>
+                </div>
+
+                <div class="pro-field">
+                    <label class="pro-field-label">Username / Partner ID</label>
+                    <div class="pro-field-wrap">
+                        <i class="fa-solid fa-user pro-field-icon"></i>
+                        <input type="text" id="portal-username" class="pro-field-input"
+                            placeholder="e.g. admin, D101, R101" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="pro-field">
+                    <label class="pro-field-label">Password</label>
+                    <div class="pro-field-wrap">
+                        <i class="fa-solid fa-lock pro-field-icon"></i>
+                        <input type="password" id="portal-password" class="pro-field-input"
+                            placeholder="Enter your password" required autocomplete="current-password">
+                    </div>
+                </div>
+
+                <button type="submit" class="pro-auth-submit">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    Sign In to Dashboard
+                </button>
+
+                <p class="pro-auth-hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Admin: <code>admin / admin2026</code> &nbsp;|&nbsp; Donor: <code>D101 / donor2026</code>
+                    &nbsp;|&nbsp; NGO: <code>R101 / ngo2026</code>
+                </p>
+            </form>
+
+            <!-- â”€â”€ REGISTER FORM â”€â”€ -->
+            <form id="portal-register-form" class="portal-form pro-auth-form" onsubmit="handlePortalRegister(event)">
+
+                <p class="pro-auth-form-label">Register as</p>
+                <div class="pro-role-grid">
+                    <button type="button" class="pro-role-btn active" id="pill-reg-donor"
+                        onclick="selectRegisterRole('donor')">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Food Donor</span>
+                    </button>
+                    <button type="button" class="pro-role-btn" id="pill-reg-ngo" onclick="selectRegisterRole('ngo')">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                        <span>NGO Shelter</span>
+                    </button>
+                </div>
+
+                <div class="pro-field">
+                    <label class="pro-field-label">Organisation / Shelter Name</label>
+                    <div class="pro-field-wrap">
+                        <i class="fa-solid fa-building pro-field-icon"></i>
+                        <input type="text" id="portal-reg-name" class="pro-field-input"
+                            placeholder="e.g. Royal Orchid Hotel" required>
+                    </div>
+                </div>
+
+                <div class="pro-fields-row">
+                    <div class="pro-field">
+                        <label class="pro-field-label">Contact Number</label>
+                        <div class="pro-field-wrap">
+                            <i class="fa-solid fa-phone pro-field-icon"></i>
+                            <input type="tel" id="portal-reg-contact" class="pro-field-input"
+                                placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                    </div>
+                    <div class="pro-field">
+                        <label class="pro-field-label">Username</label>
+                        <div class="pro-field-wrap">
+                            <i class="fa-solid fa-at pro-field-icon"></i>
+                            <input type="text" id="portal-reg-user" class="pro-field-input"
+                                placeholder="Choose username" required autocomplete="username">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pro-field">
+                    <label class="pro-field-label">Address / Landmark</label>
+                    <div class="pro-field-wrap">
+                        <i class="fa-solid fa-location-dot pro-field-icon"></i>
+                        <input type="text" id="portal-reg-address" class="pro-field-input"
+                            placeholder="Pickup / drop-off location" required>
+                    </div>
+                </div>
+
+                <div class="pro-field">
+                    <label class="pro-field-label">Password</label>
+                    <div class="pro-field-wrap">
+                        <i class="fa-solid fa-lock pro-field-icon"></i>
+                        <input type="password" id="portal-reg-pass" class="pro-field-input"
+                            placeholder="Create a strong password" required autocomplete="new-password">
+                    </div>
+                </div>
+
+                <button type="submit" class="pro-auth-submit">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Create Partner Account
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Emergency SOS Food Request Modal -->
+    <div id="modal-emergency-sos" class="modal-overlay hidden">
+        <div class="modal-card emergency-modal-card">
+            <div class="modal-header emergency-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-triangle-exclamation emergency-icon-pulse"></i>
+                    <div>
+                        <h3 style="color: var(--color-danger);">Broadcast Emergency Food SOS</h3>
+                        <p style="font-size: 11.5px; color: var(--text-secondary); margin: 0;">Urgent food shortage
+                            alert for shelters & orphanages</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal('modal-emergency-sos')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="emergency-sos-form" onsubmit="broadcastEmergencySOS(event)">
+                <div class="form-group">
+                    <label>Select Requesting NGO Shelter *</label>
+                    <select id="sos-ngo-select" required>
+                        <!-- Dynamic options -->
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Urgency Level *</label>
+                        <select id="sos-urgency" required
+                            style="border-color: var(--color-danger); color: #f87171; font-weight: 600;">
+                            <option value="CRITICAL_2H">Ã°Å¸Å¡Â¨ CRITICAL SOS (Needed within 2 Hours)</option>
+                            <option value="URGENT_4H">Ã°Å¸â€Â¥ HIGH URGENCY (Needed within 4 Hours)</option>
+                            <option value="SAME_DAY">Ã¢Å¡Â¡ SAME DAY URGENT (Dinner / Breakfast)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity Needed (kg) *</label>
+                        <input type="number" id="sos-qty" required min="1" placeholder="e.g. 50"
+                            style="border-color: var(--color-danger);">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Required Food Category *</label>
+                    <select id="sos-type" required>
+                        <option value="Cooked">Cooked Meals (Ready to Distribute)</option>
+                        <option value="Any">Any Available Food (Meals, Produce, Bakery)</option>
+                        <option value="Perishable">Fresh Produce (Fruits / Veggies)</option>
+                        <option value="Dry Goods">Dry Rations (Rice, Flour, Grains)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Exact Shelter Delivery Address / Location *</label>
+                    <input type="text" id="sos-location" required
+                        placeholder="e.g. Ward 4 Community Center, Near Bus Stand, Hosur">
+                </div>
+                <div class="form-group">
+                    <label>Emergency Reason / Notes</label>
+                    <textarea id="sos-notes"
+                        placeholder="e.g. 80 shelter children waiting for evening meal, unexpected food shortage..."
+                        rows="2"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('modal-emergency-sos')">Cancel</button>
+                    <button type="submit" class="btn btn-danger btn-lg pulse-anim">
+                        <i class="fa-solid fa-bullhorn"></i> Broadcast SOS Alert
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Location & Directions Modal -->
+    <div id="modal-location-directions" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 520px;">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-map-location-dot" style="color: var(--primary-color);"></i>
+                    <h3 id="loc-modal-title">Food Pickup Location</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal('modal-location-directions')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="location-modal-body" id="location-modal-details">
+                <!-- Dynamic Location Content -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                    onclick="closeModal('modal-location-directions')">Close</button>
+                <a id="loc-gmaps-link" href="#" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-diamond-turn-right"></i> Open in Maps / Directions
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Donation Modal -->
+    <div id="modal-quick-donate" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-box-open" style="color: var(--primary-color);"></i>
+                    <h3>Post Surplus Food Donation</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal('modal-quick-donate')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="modal-food-form" onsubmit="addFoodItemRecordModal(event)">
+                <div class="form-group">
+                    <label>Select Registered Donor Partner</label>
+                    <select id="modal-food-donor-select" required>
+                        <!-- Dynamic options -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Food Item Description</label>
+                    <input type="text" id="modal-food-name" required
+                        placeholder="e.g. Fresh Cooked Meals, Basmati Rice, Sandwiches">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="modal-food-type" required>
+                            <option value="Cooked">Cooked Meals</option>
+                            <option value="Perishable">Fresh Produce (Fruits/Veg)</option>
+                            <option value="Dry Goods">Dry Rations / Grains</option>
+                            <option value="Bakery">Bakery & Dairy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity (kg)</label>
+                        <input type="number" id="modal-food-qty" required min="1" step="0.5" placeholder="e.g. 25.0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Safe Consumption Window (Hours remaining)</label>
+                    <input type="number" id="modal-food-expiry-hrs" required min="1" placeholder="e.g. 6 (hours)">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('modal-quick-donate')">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Post
+                        Donation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Request Modal -->
+    <div id="modal-quick-request" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-hand-holding-hand" style="color: var(--color-cyan);"></i>
+                    <h3>Submit Food Request for Shelter</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal('modal-quick-request')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="modal-request-form" onsubmit="enqueueNGORequestModal(event)">
+                <div class="form-group">
+                    <label>Select Partner NGO / Shelter</label>
+                    <select id="modal-request-ngo-select" required>
+                        <!-- Dynamic options -->
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Required Food Type</label>
+                        <select id="modal-request-type" required>
+                            <option value="Any">Any Available Food</option>
+                            <option value="Cooked">Cooked Meals</option>
+                            <option value="Perishable">Fresh Produce</option>
+                            <option value="Dry Goods">Dry Rations</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity Needed (kg)</label>
+                        <input type="number" id="modal-request-qty" required min="1" placeholder="e.g. 30">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('modal-quick-request')">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Enqueue
+                        Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Transaction Receipt Modal -->
+    <div id="modal-receipt" class="modal-overlay hidden">
+        <div class="modal-card receipt-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-receipt" style="color: var(--primary-color);"></i>
+                    <h3>Redistribution Dispatch Voucher</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal('modal-receipt')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="receipt-content" id="receipt-details-body">
+                <!-- Dynamic receipt content -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-receipt')">Close</button>
+                <button type="button" class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i>
+                    Print Voucher</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Platform Info Modal -->
+    <div id="modal-platform-info" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 580px;">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-circle-info" style="color: var(--primary-color);"></i>
+                    <h3>How SmartRescue Works</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal('modal-platform-info')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div style="font-size: 13.5px; line-height: 1.6; color: var(--text-secondary);">
+                <p style="margin-bottom: 12px;"><strong style="color: var(--text-primary);">1. Post Surplus
+                        Food:</strong> Food donors post surplus edible food with pickup location, quantity, and expiry
+                    windows.</p>
+                <p style="margin-bottom: 12px;"><strong style="color: var(--text-primary);">2. Location-Based Food
+                        Discovery:</strong> Shelters and volunteers browse food by nearby pickup hubs and coordinates.
+                </p>
+                <p style="margin-bottom: 12px;"><strong style="color: var(--text-primary);">3. Real-Time Emergency
+                        SOS:</strong> Any shelter facing severe food shortage broadcasts an emergency alert to all
+                    donors.</p>
+                <p><strong style="color: var(--text-primary);">4. Smart Automated Matching:</strong> C backend Min-Heap
+                    & Queue engine pairs surplus with waiting shelters in microsecond time.</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" onclick="closeModal('modal-platform-info')">Got
+                    It</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= 3. MAIN DASHBOARD APPLICATION ================= -->
+    <div class="app-container" id="app-workspace">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="logo.svg" alt="SmartRescue" class="sidebar-logo-img"
+                    onerror="this.onerror=null; this.src='logo.png';">
+                <div class="brand-text">
+                    <h2>SmartRescue</h2>
+                    <span>Food Redistribution</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section-title">MAIN NAVIGATION</div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="home" id="nav-btn-home">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard Home</span>
+                </button>
+                <button class="nav-btn" data-tab="locations" id="nav-btn-locations">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Food Pickup Hubs</span>
+                </button>
+                <button class="nav-btn" data-tab="donors" id="nav-btn-donors">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Food Donors</span>
+                </button>
+                <button class="nav-btn" data-tab="ngos" id="nav-btn-ngos">
+                    <i class="fa-solid fa-house-chimney-user"></i>
+                    <span>NGO Partners</span>
+                </button>
+                <button class="nav-btn" data-tab="inventory" id="nav-btn-inventory">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Surplus Inventory</span>
+                </button>
+                <button class="nav-btn" data-tab="requests" id="nav-btn-requests">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Food Requests</span>
+                </button>
+                <button class="nav-btn" data-tab="allocation" id="nav-btn-allocation">
+                    <i class="fa-solid fa-arrows-split-up-and-left"></i>
+                    <span>Smart Matching</span>
+                </button>
+                <button class="nav-btn" data-tab="reports" id="nav-btn-reports">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Distribution Ledger</span>
+                </button>
+                <button class="nav-btn" data-tab="analytics" id="nav-btn-analytics">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span>Impact & Analytics</span>
+                </button>
+                <button class="nav-btn" data-tab="algorithms" id="nav-btn-algorithms">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Optimization Algorithms</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-btn sos-sidebar-btn" onclick="openModal('modal-emergency-sos')"
+                    title="Broadcast Emergency SOS Food Need">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Emergency SOS Alert</span>
+                </button>
+
+                <button class="nav-btn return-landing-btn" onclick="returnToLandingScreen()"
+                    title="Return to Welcome & Login Page">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Exit to Welcome Page</span>
+                </button>
+
+                <button class="nav-btn session-reset-btn" id="logout-button"
+                    title="Clear cache and re-sync mock/server databases">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Reset Data Session</span>
+                </button>
+
+                <div class="theme-and-status">
+                    <div class="theme-toggle-container">
+                        <i class="fa-solid fa-sun theme-icon"></i>
+                        <label class="switch">
+                            <input type="checkbox" id="theme-checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                        <i class="fa-solid fa-moon theme-icon"></i>
+                    </div>
+                    <div class="system-status">
+                        <span class="status-dot online"></span>
+                        <span id="status-label">Backend Online</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Flashing Emergency Alert Top Banner (appears when active SOS exists) -->
+            <div id="emergency-top-banner" class="emergency-banner" style="display: none;">
+                <div class="emergency-banner-content">
+                    <i class="fa-solid fa-triangle-exclamation emergency-flash-icon"></i>
+                    <div class="emergency-banner-text">
+                        <strong id="emergency-banner-title">EMERGENCY SOS FOOD SHORTAGE ALERT:</strong>
+                        <span id="emergency-banner-detail">Care & Share Shelter urgently requires 40.0 kg cooked
+                            meals!</span>
+                    </div>
+                </div>
+                <div class="emergency-banner-actions">
+                    <button class="btn btn-sm btn-primary"
+                        onclick="switchToTab('allocation'); dismissEmergencyBanner();">
+                        <i class="fa-solid fa-bolt"></i> Match & Fulfill SOS
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="dismissEmergencyBanner()" title="Dismiss banner">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <header class="content-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p id="page-subtitle">Real-time food rescue analytics, live surplus inventory, and distribution
+                        logistics</p>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Emergency SOS Button -->
+                    <button type="button" class="btn btn-sm btn-danger pulse-anim"
+                        onclick="openModal('modal-emergency-sos')" title="Broadcast emergency food shortage">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Food SOS</span>
+                    </button>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="quick-action-btns">
+                        <button type="button" class="btn btn-sm btn-primary" onclick="openModal('modal-quick-donate')">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Donate Food</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-secondary"
+                            onclick="openModal('modal-quick-request')">
+                            <i class="fa-solid fa-hand-holding-hand"></i>
+                            <span>Request Food</span>
+                        </button>
+                    </div>
+
+                    <!-- Notification Bell & Drawer Trigger -->
+                    <div class="notif-bell-wrapper">
+                        <button type="button" class="notif-bell-btn" id="btn-notification-bell"
+                            onclick="toggleNotificationDrawer()" title="View Notifications">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="notif-badge" id="notif-badge-count">2</span>
+                        </button>
+                        <!-- Live Notification Drawer -->
+                        <div class="notification-drawer hidden" id="notification-drawer">
+                            <div class="notif-drawer-header">
+                                <h4><i class="fa-solid fa-bell"></i> Notifications & Alerts</h4>
+                                <button type="button" class="btn-clear-notif" onclick="markAllNotificationsRead()">Mark
+                                    Read</button>
+                            </div>
+                            <div class="notif-drawer-list" id="notification-drawer-list">
+                                <!-- Dynamic notifications -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-open-login" onclick="returnToLandingScreen()"
+                        title="Switch Account or Return to Login">
+                        <i class="fa-solid fa-user-lock"></i>
+                        <span>Switch Account</span>
+                    </button>
+
+                    <div class="user-profile" id="header-user-profile">
+                        <div class="user-info">
+                            <span class="user-role" id="header-user-role">Operations Lead</span>
+                            <span class="user-name" id="header-user-name">Administrator</span>
+                        </div>
+                        <div class="avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- ================= TAB: DASHBOARD HOME ================= -->
+                <section class="tab-pane active" id="tab-home">
+                    <!-- Key KPI Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card emerald-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-seedling"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Food Rescued</h3>
+                                <p class="stat-value" id="count-allocated">0 kg</p>
+                                <span class="stat-desc" id="count-meals-equiv">~0 Meals Provided</span>
+                            </div>
+                        </div>
+                        <div class="stat-card cyan-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                            <div class="stat-info">
+                                <h3>Active Surplus Inventory</h3>
+                                <p class="stat-value" id="count-food">0 kg</p>
+                                <span class="stat-desc">Available for Immediate Pickup</span>
+                            </div>
+                        </div>
+                        <div class="stat-card amber-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+                            <div class="stat-info">
+                                <h3>Pending NGO Requests</h3>
+                                <p class="stat-value" id="count-requests">0</p>
+                                <span class="stat-desc">Awaiting Allocation Match</span>
+                            </div>
+                        </div>
+                        <div class="stat-card purple-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-store"></i></div>
+                            <div class="stat-info">
+                                <h3>Partner Donors</h3>
+                                <p class="stat-value" id="count-donors">0</p>
+                                <span class="stat-desc">Restaurants, Hotels, Supermarkets</span>
+                            </div>
+                        </div>
+                        <div class="stat-card blue-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+                            <div class="stat-info">
+                                <h3>Verified NGOs</h3>
+                                <p class="stat-value" id="count-ngos">0</p>
+                                <span class="stat-desc">Shelters & Food Banks</span>
+                            </div>
+                        </div>
+                        <div class="stat-card green-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-leaf"></i></div>
+                            <div class="stat-info">
+                                <h3>COÃ¢â€šâ€š Emissions Saved</h3>
+                                <p class="stat-value" id="card-co2-diverted">0 kg CO2e</p>
+                                <span class="stat-desc">Landfill Methane Diverted</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <!-- Logistics Network & Distribution Map -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2><i class="fa-solid fa-route" style="color: var(--primary-color);"></i>
+                                        Redistribution Logistics Network</h2>
+                                    <p class="panel-subtitle">Dynamic transit topology linking Central Hub, Donor
+                                        locations, and NGO shelters (Click node for pickup info)</p>
+                                </div>
+                                <div class="panel-actions">
+                                    <button class="btn btn-sm btn-secondary" onclick="runGraphBFS()">
+                                        <i class="fa-solid fa-bolt"></i> Optimize Distribution Routes
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="map-container">
+                                <svg class="routing-svg" id="routing-network-svg" viewBox="0 0 600 350">
+                                    <!-- Populated dynamically -->
+                                </svg>
+                            </div>
+                            <div class="map-legend">
+                                <div class="legend-item"><span class="legend-dot hub"></span> Central Dispatch Hub</div>
+                                <div class="legend-item"><span class="legend-dot donor"></span> Food Donors</div>
+                                <div class="legend-item"><span class="legend-dot ngo"></span> NGO Shelters</div>
+                                <div class="legend-item"><span class="legend-line"></span> Road Distance (km)</div>
+                            </div>
+                        </div>
+
+                        <!-- Live Activity Feed & Category Breakdown -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2><i class="fa-solid fa-chart-column" style="color: var(--color-cyan);"></i>
+                                        Resource Allocation Breakdown</h2>
+                                    <p class="panel-subtitle">Live distribution metrics by food category and recent
+                                        rescue feed</p>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="category-breakdown-wrapper">
+                                    <div class="progress-bar-group">
+                                        <div class="progress-label-row">
+                                            <span><i class="fa-solid fa-bowl-rice"></i> Cooked Meals</span>
+                                            <strong id="pct-cooked">65%</strong>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-fill cooked" id="fill-cooked" style="width: 65%;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="progress-bar-group">
+                                        <div class="progress-label-row">
+                                            <span><i class="fa-solid fa-apple-whole"></i> Fresh Produce (Fruits &
+                                                Veg)</span>
+                                            <strong id="pct-perishable">25%</strong>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-fill perishable" id="fill-perishable"
+                                                style="width: 25%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="progress-bar-group">
+                                        <div class="progress-label-row">
+                                            <span><i class="fa-solid fa-wheat-awn"></i> Dry Rations & Bakery</span>
+                                            <strong id="pct-dry">10%</strong>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-fill dry" id="fill-dry" style="width: 10%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="recent-activity-section">
+                                    <div class="section-title-sm">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                        <span>Recent Rescue & Dispatch Activity</span>
+                                    </div>
+                                    <div class="recent-logs-list" id="home-recent-logs">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: FOOD PICKUP HUBS & LOCATIONS ================= -->
+                <section class="tab-pane" id="tab-locations">
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <div class="panel-title-group">
+                                <h2><i class="fa-solid fa-map-location-dot" style="color: var(--primary-color);"></i>
+                                    Nearby Food Pickup Hubs & Collection Points</h2>
+                                <p class="panel-subtitle">Browse food surplus available at nearby partner establishments
+                                    with distance and navigation</p>
+                            </div>
+                            <div class="search-bar-container">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="search-locations-input" onkeyup="filterLocationHubs()"
+                                    placeholder="Search hubs by neighborhood, landmark, or donor...">
+                            </div>
+                        </div>
+
+                        <div class="location-hubs-grid" id="location-hubs-container">
+                            <!-- Dynamic location cards populated by app.js -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: FOOD DONORS ================= -->
+                <section class="tab-pane" id="tab-donors">
+                    <div class="grid-30-70">
+                        <!-- Left Panel: Register / Edit Donor Form -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2 id="donor-form-title"><i class="fa-solid fa-store"
+                                            style="color: var(--primary-color);"></i> Register Food Donor</h2>
+                                    <p class="panel-subtitle">Onboard restaurants, hotels, bakeries, or supermarkets</p>
+                                </div>
+                            </div>
+                            <form id="donor-form" onsubmit="saveDonorSubmit(event)">
+                                <input type="hidden" id="donor-edit-id">
+                                <div class="form-group">
+                                    <label>Establishment Name *</label>
+                                    <input type="text" id="donor-name" required
+                                        placeholder="e.g. Royal Orchid Hotel, Green Grocers">
+                                </div>
+                                <div class="form-group">
+                                    <label>Contact Phone Number *</label>
+                                    <input type="tel" id="donor-contact" required placeholder="e.g. +91 98450 12345">
+                                </div>
+                                <div class="form-group">
+                                    <label>Establishment Address & Landmark (Pickup Point) *</label>
+                                    <textarea id="donor-address" required
+                                        placeholder="e.g. 42 MG Road, Bengaluru Central" rows="3"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary btn-block" id="btn-donor-save">
+                                        <i class="fa-solid fa-floppy-disk"></i> Save Donor Partner
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-block" id="btn-donor-cancel"
+                                        onclick="cancelDonorEdit()" style="display: none; margin-top: 8px;">
+                                        Cancel Edit
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="panel-info-card">
+                                <h4><i class="fa-solid fa-circle-check" style="color: var(--primary-color);"></i> Donor
+                                    Guidelines</h4>
+                                <p>Ensure surplus food is packed in hygienic food-grade containers. Immediate collection
+                                    is dispatched within 2 hours of posting.</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Donors Directory Table -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2>Registered Food Donors Directory</h2>
+                                    <p class="panel-subtitle">Active donor partners ready for surplus food collection
+                                    </p>
+                                </div>
+                                <div class="search-bar-container">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="search-donor-input" onkeyup="searchDonorsC()"
+                                        placeholder="Search donors by name, ID, or location...">
+                                </div>
+                            </div>
+                            <div class="search-benchmark-alert" id="donor-search-benchmark" style="display: none;">
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table" id="donor-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Partner ID</th>
+                                            <th>Establishment Name</th>
+                                            <th>Contact Phone</th>
+                                            <th>Pickup Location & Address</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="donor-list-tbody">
+                                        <!-- Dynamic rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: NGO PARTNERS ================= -->
+                <section class="tab-pane" id="tab-ngos">
+                    <div class="grid-30-70">
+                        <!-- Left Panel: Register NGO Form -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2 id="ngo-form-title"><i class="fa-solid fa-house-chimney-user"
+                                            style="color: var(--color-cyan);"></i> Register NGO Partner</h2>
+                                    <p class="panel-subtitle">Onboard verified shelters, orphanages, or community
+                                        kitchens</p>
+                                </div>
+                            </div>
+                            <form id="ngo-form" onsubmit="saveNGOSubmit(event)">
+                                <input type="hidden" id="ngo-edit-id">
+                                <div class="form-group">
+                                    <label>NGO / Shelter Name *</label>
+                                    <input type="text" id="ngo-name" required placeholder="e.g. Care & Share Shelter">
+                                </div>
+                                <div class="form-group">
+                                    <label>Coordinator Phone Number *</label>
+                                    <input type="tel" id="ngo-contact" required placeholder="e.g. +91 76543 21098">
+                                </div>
+                                <div class="form-group">
+                                    <label>Delivery Address & Ward *</label>
+                                    <textarea id="ngo-address" required
+                                        placeholder="e.g. Sector 4, Community Block, Hosur" rows="3"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary btn-block" id="btn-ngo-save">
+                                        <i class="fa-solid fa-floppy-disk"></i> Save NGO Partner
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-block" id="btn-ngo-cancel"
+                                        onclick="cancelNGOEdit()" style="display: none; margin-top: 8px;">
+                                        Cancel Edit
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="panel-info-card">
+                                <h4><i class="fa-solid fa-shield-halved" style="color: var(--color-cyan);"></i>
+                                    Verification & Priority</h4>
+                                <p>Registered NGOs are matched automatically with surplus food based on proximity,
+                                    urgency, and diet preferences.</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: NGO Directory Table -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2>Verified NGO Partners Directory</h2>
+                                    <p class="panel-subtitle">Recipient organizations and community shelters</p>
+                                </div>
+                                <div class="search-bar-container">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="search-ngo-input" onkeyup="searchNgosC()"
+                                        placeholder="Search NGOs by name, ID, or location...">
+                                </div>
+                            </div>
+                            <div class="search-benchmark-alert" id="ngo-search-benchmark" style="display: none;"></div>
+                            <div class="table-responsive">
+                                <table class="data-table" id="ngo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>NGO ID</th>
+                                            <th>Organization Name</th>
+                                            <th>Contact Phone</th>
+                                            <th>Delivery Location</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ngo-list-tbody">
+                                        <!-- Dynamic rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: SURPLUS FOOD INVENTORY ================= -->
+                <section class="tab-pane" id="tab-inventory">
+                    <div class="grid-30-70">
+                        <!-- Left Panel: Add Surplus Food Form -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2><i class="fa-solid fa-boxes-stacked" style="color: var(--primary-color);"></i>
+                                        Post Food Surplus</h2>
+                                    <p class="panel-subtitle">List available meals or fresh produce for redistribution
+                                    </p>
+                                </div>
+                            </div>
+                            <form id="food-form" onsubmit="addFoodItemRecord(event)">
+                                <div class="form-group">
+                                    <label>Select Registered Donor *</label>
+                                    <select id="food-donor-select" required>
+                                        <!-- Populated dynamically -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Food Item Description *</label>
+                                    <input type="text" id="food-name" required
+                                        placeholder="e.g. Steamed Rice & Dal, Fruit Boxes">
+                                </div>
+                                <div class="form-group">
+                                    <label>Food Category *</label>
+                                    <select id="food-type" required>
+                                        <option value="Cooked">Cooked Meals (Ready to Eat)</option>
+                                        <option value="Perishable">Fresh Produce (Fruits & Vegetables)</option>
+                                        <option value="Dry Goods">Dry Rations & Grains</option>
+                                        <option value="Bakery">Bakery & Dairy Items</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quantity (kg) *</label>
+                                    <input type="number" id="food-qty" required min="1" step="0.5"
+                                        placeholder="e.g. 25.0">
+                                </div>
+                                <div class="form-group">
+                                    <label>Expiry Window (Hours from now) *</label>
+                                    <input type="number" id="food-expiry-hrs" required min="1"
+                                        placeholder="e.g. 12 (hours)">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i class="fa-solid fa-plus"></i> List in Surplus Inventory
+                                </button>
+                            </form>
+
+                            <div class="panel-info-card">
+                                <h4><i class="fa-solid fa-hourglass-half" style="color: var(--color-yellow);"></i>
+                                    Expiry Prioritization</h4>
+                                <p>Items with the earliest expiry time are prioritized for immediate matching to prevent
+                                    food spoilage.</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Inventory Table -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2>Surplus Food Inventory</h2>
+                                    <p class="panel-subtitle">Real-time inventory prioritized by expiry countdown</p>
+                                </div>
+                                <div class="panel-actions">
+                                    <div class="sort-pills">
+                                        <span class="sort-label"><i class="fa-solid fa-arrow-down-short-wide"></i>
+                                            Sort:</span>
+                                        <button class="btn btn-tab active" id="btn-sort-expiry"
+                                            onclick="sortInventoryC('expiry')">Expiry Date</button>
+                                        <button class="btn btn-tab" id="btn-sort-quantity"
+                                            onclick="sortInventoryC('quantity')">Quantity</button>
+                                        <button class="btn btn-tab" id="btn-sort-donor"
+                                            onclick="sortInventoryC('donor')">Donor Name</button>
+                                    </div>
+                                </div>
+                                <div class="search-bar-container">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="search-food-input" onkeyup="searchFoodC()"
+                                        placeholder="Search food items by name, donor, or ID...">
+                                </div>
+                            </div>
+
+                            <div class="inventory-benchmark-line" id="binary-search-benchmark" style="display: none;">
+                                <i class="fa-solid fa-circle-check"></i> <span id="benchmark-message">Item matched
+                                    instantly</span>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="data-table" id="food-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item ID</th>
+                                            <th>Food Item</th>
+                                            <th>Category</th>
+                                            <th>Quantity (kg)</th>
+                                            <th>Expiry Window</th>
+                                            <th>Pickup Location / Donor</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="food-list-tbody">
+                                        <!-- Dynamic food items -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: NGO REQUESTS QUEUE ================= -->
+                <section class="tab-pane" id="tab-requests">
+                    <div class="grid-30-70">
+                        <!-- Left Panel: Submit Request Form -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2><i class="fa-solid fa-hand-holding-hand" style="color: var(--color-cyan);"></i>
+                                        Submit Food Request</h2>
+                                    <p class="panel-subtitle">Log food requirements for partner shelters</p>
+                                </div>
+                            </div>
+                            <form id="request-form" onsubmit="enqueueNGORequest(event)">
+                                <div class="form-group">
+                                    <label>Select Requesting NGO *</label>
+                                    <select id="request-ngo-select" required>
+                                        <!-- Populated dynamically -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Food Category *</label>
+                                    <select id="request-type" required>
+                                        <option value="Any">Any Available Food</option>
+                                        <option value="Cooked">Cooked Meals</option>
+                                        <option value="Perishable">Fresh Produce</option>
+                                        <option value="Dry Goods">Dry Rations</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quantity Needed (kg) *</label>
+                                    <input type="number" id="request-qty" required min="1" placeholder="e.g. 20">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i class="fa-solid fa-paper-plane"></i> Submit & Enqueue Request
+                                </button>
+                                <button type="button" class="btn btn-danger btn-block pulse-anim"
+                                    style="margin-top: 10px;" onclick="openModal('modal-emergency-sos')">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Post Emergency SOS Alert
+                                </button>
+                            </form>
+
+                            <div class="panel-info-card">
+                                <h4><i class="fa-solid fa-list-check" style="color: var(--color-cyan);"></i> Fair Queue
+                                    Policy</h4>
+                                <p>Requests are queued in arrival order. Once compatible surplus food becomes available,
+                                    requests are matched automatically.</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Requests Queue Display -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2>Active Shelter Food Requests</h2>
+                                    <p class="panel-subtitle">Live request queue waiting for surplus food matching</p>
+                                </div>
+                                <div class="panel-actions">
+                                    <button class="btn btn-primary btn-sm" onclick="switchToTab('allocation')">
+                                        <i class="fa-solid fa-arrows-split-up-and-left"></i> Open Smart Matching
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="queue-visual-container">
+                                <div class="queue-flow" id="requests-queue-container">
+                                    <!-- Dynamic request cards -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: SMART MATCHING & ALLOCATION ================= -->
+                <section class="tab-pane" id="tab-allocation">
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <div class="panel-title-group">
+                                <h2><i class="fa-solid fa-arrows-split-up-and-left"
+                                        style="color: var(--primary-color);"></i> Smart Food Matching & Dispatch Engine
+                                </h2>
+                                <p class="panel-subtitle">Automated allocation pairing earliest-expiring surplus with
+                                    highest-priority NGO shelter requests</p>
+                            </div>
+                            <div class="panel-actions">
+                                <button class="btn btn-primary" id="btn-trigger-matching"
+                                    onclick="triggerMatchingStep()">
+                                    <i class="fa-solid fa-bolt"></i> Run Smart Match Step
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="matching-visual-workspace">
+                            <!-- Queue Column (Left) -->
+                            <div class="matching-column">
+                                <div class="column-header">
+                                    <h3><i class="fa-solid fa-list-ol"></i> Incoming Requests (FIFO)</h3>
+                                    <span class="badge-count" id="badge-queue-count">0</span>
+                                </div>
+                                <div class="matching-queue-area" id="matching-queue-visual">
+                                    <!-- Dynamic request node cards -->
+                                </div>
+                            </div>
+
+                            <!-- Matching Engine (Center) -->
+                            <div class="matching-column center-align">
+                                <div class="matching-engine-core">
+                                    <div class="allocation-gears" id="allocation-gears-visual">
+                                        <i class="fa-solid fa-gear gear-1"></i>
+                                        <i class="fa-solid fa-gear gear-2"></i>
+                                    </div>
+                                    <div class="match-pulse-indicator" id="match-status-text">Engine Ready:
+                                        Auto-Matching Active</div>
+                                    <p class="match-engine-subtext">Matches requests by category compatibility, required
+                                        volume, and nearest expiry date</p>
+                                </div>
+                            </div>
+
+                            <!-- Inventory Column (Right) -->
+                            <div class="matching-column">
+                                <div class="column-header">
+                                    <h3><i class="fa-solid fa-boxes-stacked"></i> Prioritized Surplus (Earliest Expiry)
+                                    </h3>
+                                    <span class="badge-count" id="badge-inventory-count">0</span>
+                                </div>
+                                <div class="matching-heap-area" id="matching-heap-visual">
+                                    <!-- Dynamic surplus items -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Match Success Banner -->
+                        <div class="match-success-banner" id="match-success-banner" style="display: none;">
+                            <div class="banner-icon"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="banner-content">
+                                <h4 id="banner-match-title">Allocation Completed Successfully!</h4>
+                                <p id="banner-match-desc">Food dispatched from donor to recipient shelter.</p>
+                            </div>
+                            <button class="btn btn-sm btn-secondary" onclick="viewLatestReceipt()">View Dispatch
+                                Voucher</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: DISTRIBUTION LEDGER ================= -->
+                <section class="tab-pane" id="tab-reports">
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <div class="panel-title-group">
+                                <h2><i class="fa-solid fa-file-invoice" style="color: var(--primary-color);"></i>
+                                    Redistribution History & Audit Ledger</h2>
+                                <p class="panel-subtitle">Complete chronological record of all completed food rescue
+                                    operations</p>
+                            </div>
+                            <div class="panel-actions">
+                                <button class="btn btn-secondary btn-sm" onclick="exportLedgerCSV()">
+                                    <i class="fa-solid fa-download"></i> Export CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table" id="transaction-table">
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Food Item / ID</th>
+                                        <th>Source Donor Partner</th>
+                                        <th>Recipient NGO Shelter</th>
+                                        <th>Quantity Rescued (kg)</th>
+                                        <th>Estimated Meals</th>
+                                        <th>Status</th>
+                                        <th>Voucher</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transaction-list-tbody">
+                                    <!-- Dynamic rows from transactionsStack -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: IMPACT & ANALYTICS ================= -->
+                <section class="tab-pane" id="tab-analytics">
+                    <div class="stats-grid">
+                        <div class="stat-card emerald-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Weight Rescued</h3>
+                                <p class="stat-value" id="analytics-total-rescued">0 kg</p>
+                                <span class="stat-desc">Diverted from Landfills</span>
+                            </div>
+                        </div>
+                        <div class="stat-card cyan-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-utensils"></i></div>
+                            <div class="stat-info">
+                                <h3>Meals Provided</h3>
+                                <p class="stat-value" id="analytics-total-meals">0</p>
+                                <span class="stat-desc">Nutritious Servings Distributed</span>
+                            </div>
+                        </div>
+                        <div class="stat-card green-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                            <div class="stat-info">
+                                <h3>Carbon Footprint Avoided</h3>
+                                <p class="stat-value" id="analytics-total-co2">0 kg CO2e</p>
+                                <span class="stat-desc">Greenhouse Gases Prevented</span>
+                            </div>
+                        </div>
+                        <div class="stat-card blue-glow">
+                            <div class="stat-icon"><i class="fa-solid fa-droplet"></i></div>
+                            <div class="stat-info">
+                                <h3>Water Footprint Conserved</h3>
+                                <p class="stat-value" id="analytics-total-water">0 L</p>
+                                <span class="stat-desc">Agricultural Water Conserved</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col" style="margin-top: 24px;">
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2>Environmental & Social Impact Breakdown</h2>
+                                    <p class="panel-subtitle">Quantified ecological benefits of food redistribution</p>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="impact-metrics-cards">
+                                    <div class="impact-item">
+                                        <div class="impact-item-header">
+                                            <span class="impact-label"><i class="fa-solid fa-seedling"></i> Landfill
+                                                Methane Abatement</span>
+                                            <span class="impact-val" id="impact-co2-val">0 kg</span>
+                                        </div>
+                                        <p class="impact-sub">Every 1 kg of food rescued prevents ~2.5 kg of greenhouse
+                                            gas emissions.</p>
+                                    </div>
+                                    <div class="impact-item">
+                                        <div class="impact-item-header">
+                                            <span class="impact-label"><i class="fa-solid fa-heart-pulse"></i> Food
+                                                Insecurity Relief</span>
+                                            <span class="impact-val" id="impact-hunger-val">0 Beneficiaries</span>
+                                        </div>
+                                        <p class="impact-sub">Directly supports underprivileged communities, shelter
+                                            homes, and orphanages.</p>
+                                    </div>
+                                    <div class="impact-item">
+                                        <div class="impact-item-header">
+                                            <span class="impact-label"><i class="fa-solid fa-recycle"></i> Zero Waste
+                                                Circular Economy</span>
+                                            <span class="impact-val">98.4% Efficiency</span>
+                                        </div>
+                                        <p class="impact-sub">Surplus redistribution achieves rapid transit before food
+                                            expiration.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-group">
+                                    <h2>Redistribution Share by Category</h2>
+                                    <p class="panel-subtitle">Proportional distribution across food types</p>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="chart-mockup">
+                                    <div class="progress-bar-group">
+                                        <div class="progress-label-row">
+                                            <label><i class="fa-solid fa-bowl-rice"></i> Cooked Meals</label>
+                                            <span id="chart-cooked-pct">65%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-fill cooked" style="width: 65%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="progress-bar-group">
+                                        <div class="progress-label-row">
+                                            <label><i class="fa-solid fa-apple-whole"></i> Fresh Produce (Fruits &
+                                                Veg)</label>
+                                            <span id="chart-perishable-pct">25%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-fill perishable" style="width: 25%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="progress-bar-group">
+                                        <div class="progress-label-row">
+                                            <label><i class="fa-solid fa-wheat-awn"></i> Dry Rations & Grain
+                                                Stock</label>
+                                            <span id="chart-dry-pct">10%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-fill dry" style="width: 10%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB: OPTIMIZATION ALGORITHMS ================= -->
+                <section class="tab-pane" id="tab-algorithms">
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <div class="panel-title-group">
+                                <h2><i class="fa-solid fa-route" style="color: var(--primary-color);"></i> Optimization
+                                    Algorithms</h2>
+                                <p class="panel-subtitle">Core algorithmic solvers for food allocation and distribution
+                                    routes</p>
+                            </div>
+                            <div class="panel-actions">
+                                <button type="button" class="btn btn-primary btn-sm" onclick="runOptimizationSolvers()">
+                                    <i class="fa-solid fa-bolt"></i> Run All Algorithms
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Tabs Bar: Clean & Simple (Only Algorithm Names) -->
+                        <div class="algo-subtabs-bar">
+                            <button type="button" class="algo-subtab-btn active" id="subtab-btn-greedy"
+                                onclick="switchAlgoSubtab('greedy')">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                                <span>Greedy Allocation</span>
+                            </button>
+                            <button type="button" class="algo-subtab-btn" id="subtab-btn-dp"
+                                onclick="switchAlgoSubtab('dp')">
+                                <i class="fa-solid fa-table-cells"></i>
+                                <span>Dynamic Programming</span>
+                            </button>
+
+                        </div>
+
+                        <!-- ================= 1. GREEDY ALLOCATION ================= -->
+                        <div class="algo-subpane active" id="algo-subpane-greedy">
+                            <div class="grid-30-70">
+                                <!-- Parameters -->
+                                <div class="glass-panel" style="padding: 20px;">
+                                    <div class="panel-title-group" style="margin-bottom: 16px;">
+                                        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-primary);"><i
+                                                class="fa-solid fa-boxes-stacked"
+                                                style="color: var(--primary-color);"></i> Greedy Allocation</h3>
+                                        <p class="panel-subtitle" style="font-size: 12px;">Allocates available food to
+                                            match a weight quota, prioritizing urgent items</p>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Batch Capacity: <strong id="greedy-cap-label"
+                                                style="color: var(--primary-color);">80 kg</strong></label>
+                                        <input type="range" id="greedy-cap-slider" min="20" max="250" step="5"
+                                            value="80" oninput="updateGreedySlider(this.value)">
+                                    </div>
+
+                                    <div style="display: flex; gap: 6px; margin-bottom: 16px;">
+                                        <button type="button" class="demo-badge-btn" onclick="setGreedyCap(40)">40
+                                            kg</button>
+                                        <button type="button" class="demo-badge-btn" onclick="setGreedyCap(80)">80
+                                            kg</button>
+                                        <button type="button" class="demo-badge-btn" onclick="setGreedyCap(140)">140
+                                            kg</button>
+                                    </div>
+
+                                    <button type="button" class="btn btn-primary btn-block btn-lg"
+                                        onclick="executeGreedyAlgorithm()">
+                                        <i class="fa-solid fa-play"></i> Run Greedy Allocation
+                                    </button>
+                                </div>
+
+                                <!-- Results -->
+                                <div class="glass-panel" style="padding: 20px;">
+                                    <div class="fill-gauge-container">
+                                        <div class="fill-gauge-header">
+                                            <span><i class="fa-solid fa-boxes-stacked"></i> Batch Capacity
+                                                Utilization</span>
+                                            <span id="greedy-fill-percentage">0% Allocated</span>
+                                        </div>
+                                        <div class="fill-gauge-track">
+                                            <div class="fill-gauge-bar" id="greedy-fill-bar"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="benchmark-cards-grid">
+                                        <div class="benchmark-stat-card">
+                                            <h5>Capacity Limit</h5>
+                                            <div class="benchmark-stat-val" id="greedy-stat-cap">80.0 kg</div>
+                                            <div class="benchmark-stat-sub">Target Quota</div>
+                                        </div>
+                                        <div class="benchmark-stat-card">
+                                            <h5>Weight Allocated</h5>
+                                            <div class="benchmark-stat-val" id="greedy-stat-weight">0.0 kg</div>
+                                            <div class="benchmark-stat-sub">Total Weight</div>
+                                        </div>
+                                        <div class="benchmark-stat-card">
+                                            <h5>Items Selected</h5>
+                                            <div class="benchmark-stat-val" id="greedy-stat-count"
+                                                style="color: #a855f7;">0</div>
+                                            <div class="benchmark-stat-sub">Food Packages</div>
+                                        </div>
+                                    </div>
+
+                                    <h4
+                                        style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 16px 0 8px 0;">
+                                        <i class="fa-solid fa-list-check"></i> Allocation Results
+                                    </h4>
+                                    <div class="table-responsive" style="max-height: 280px; overflow-y: auto;">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Item ID</th>
+                                                    <th>Food Description</th>
+                                                    <th>Available Qty</th>
+                                                    <th>Allocated Qty</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="greedy-results-tbody">
+                                                <tr>
+                                                    <td colspan="5"
+                                                        style="text-align: center; color: var(--text-secondary);">Click
+                                                        "Run Greedy Allocation" to allocate.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ================= 2. DYNAMIC PROGRAMMING ================= -->
+                        <div class="algo-subpane" id="algo-subpane-dp">
+                            <div class="grid-30-70">
+                                <!-- Parameters -->
+                                <div class="glass-panel" style="padding: 20px;">
+                                    <div class="panel-title-group" style="margin-bottom: 16px;">
+                                        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-primary);"><i
+                                                class="fa-solid fa-table-cells" style="color: #06b6d4;"></i> Dynamic
+                                            Programming (0/1 Knapsack)</h3>
+                                        <p class="panel-subtitle" style="font-size: 12px;">Selects intact food crates to
+                                            maximize nutrition without splitting packages</p>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Batch Weight Limit (kg):</label>
+                                        <input type="number" id="dp-capacity-input" min="10" max="150" step="5"
+                                            value="50">
+                                    </div>
+
+                                    <div style="display: flex; gap: 6px; margin-bottom: 16px;">
+                                        <button type="button" class="demo-badge-btn" onclick="setDPCap(35)">35
+                                            kg</button>
+                                        <button type="button" class="demo-badge-btn" onclick="setDPCap(50)">50
+                                            kg</button>
+                                        <button type="button" class="demo-badge-btn" onclick="setDPCap(75)">75
+                                            kg</button>
+                                        <button type="button" class="demo-badge-btn" onclick="setDPCap(100)">100
+                                            kg</button>
+                                    </div>
+
+                                    <button type="button" class="btn btn-primary btn-block btn-lg"
+                                        onclick="executeDPAlgorithm()">
+                                        <i class="fa-solid fa-play"></i> Run Dynamic Programming
+                                    </button>
+                                </div>
+
+                                <!-- Results -->
+                                <div class="glass-panel" style="padding: 20px;">
+                                    <div class="benchmark-cards-grid">
+                                        <div class="benchmark-stat-card">
+                                            <h5>Weight Limit</h5>
+                                            <div class="benchmark-stat-val" id="dp-stat-cap">50 kg</div>
+                                            <div class="benchmark-stat-sub">Strict Limit</div>
+                                        </div>
+                                        <div class="benchmark-stat-card">
+                                            <h5>Selected Weight</h5>
+                                            <div class="benchmark-stat-val" id="dp-stat-weight" style="color: #06b6d4;">
+                                                0 kg</div>
+                                            <div class="benchmark-stat-sub">Total Weight</div>
+                                        </div>
+                                        <div class="benchmark-stat-card">
+                                            <h5>Crates Selected</h5>
+                                            <div class="benchmark-stat-val" id="dp-stat-count" style="color: #a855f7;">0
+                                            </div>
+                                            <div class="benchmark-stat-sub">Packed Boxes</div>
+                                        </div>
+                                    </div>
+
+                                    <div id="dp-explanation-banner"
+                                        style="background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.3); padding: 12px 16px; border-radius: 10px; font-size: 13px; color: var(--text-primary); margin-bottom: 16px;">
+                                        <i class="fa-solid fa-circle-info" style="color: #06b6d4;"></i> <span
+                                            id="dp-explanation-text">Click "Run Dynamic Programming" to calculate
+                                            optimal parcel selection.</span>
+                                    </div>
+
+                                    <h4
+                                        style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">
+                                        <i class="fa-solid fa-box-archive"></i> Selected Food Crates
+                                    </h4>
+                                    <div id="dp-selected-items-cards"
+                                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;">
+                                        <!-- Selected parcel cards -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-notification" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. Build Project (C Backend)",
+            "type": "shell",
+            "command": "powershell -ExecutionPolicy Bypass -File .\\build.ps1",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "2. Run Food Rescue Backend Server",
+            "type": "shell",
+            "command": ".\\food_rescue.exe",
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "3. Open Frontend in Browser",
+            "type": "shell",
+            "command": "Start-Process .\\frontend\\index.html",
+            "group": "none",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
